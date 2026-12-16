@@ -313,6 +313,7 @@ in
 
     seerr = {
       enable = true;
+      openFirewall = true;
       apiKey._secret = config.age.secrets.seerr-api-key.path;
 
       jellyfin = {
@@ -322,6 +323,9 @@ in
       };
     };
   };
+
+  # nixflix hardcodes seerr's HOST to 127.0.0.1 (it has no bind option).
+  systemd.services.seerr.environment.HOST = lib.mkForce "0.0.0.0";
 
   networking.firewall.allowedTCPPorts = [
     config.services.sonarr.settings.server.port
