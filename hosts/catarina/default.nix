@@ -20,6 +20,7 @@
 
     ./auth.nix
     ./blocky.nix
+    ./dsh.nix
     ./forgejo.nix
     ./forgejo-runner.nix
     ./git-pages.nix

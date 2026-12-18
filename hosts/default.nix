@@ -15,6 +15,7 @@ in
       overlays = [
         outputs.overlays.default
         inputs.nixflix.overlays.default
+        inputs.llm-agents.overlays.shared-nixpkgs
       ];
     };
     modules = [ ./catarina ];
